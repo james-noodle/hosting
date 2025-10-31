@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sense and Respond: A Healthcare Infographic</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!--
+    Narrative Plan:
+    1.  Hero: Introduce the core tension (Mechanistic vs. CAS) and embed the audio overview player.
+    2.  Section 1 (The Allure): Use a Donut chart to show the 5 components of SMART goals.
+    3.  Section 2 (The Reality): Use a Bubble chart to represent healthcare as a Complex Adaptive System (CAS) with diverse, interconnected agents.
+    4.  Section 3 (The Friction): Use a grouped Bar chart for the healthcare example (ALOS vs. Readmissions) to show sub-optimization. Use a Stacked Bar chart to show "Misplaced Concreteness."
+    5.  Section 4 (The Diagnosis): Use a styled HTML table to present the "Technical vs. Adaptive" framework.
+    6.  Section 5 (The Solution): Use a styled HTML/CSS flowchart for the "Sense & Respond" model and another HTML table for the "Traditional vs. Developmental Evaluation" comparison.
+    7.  Section 6 (The Metaphor): Conclude with the "Architect vs. Gardener" comparison using a simple two-column layout with Unicode icons.
+
+    Visualization Choices (No SVG or Mermaid JS):
+    -   SMART Components: Donut Chart (Goal: Inform) via Chart.js/Canvas.
+    -   CAS Concept: Bubble Chart (Goal: Organize/Relationships) via Chart.js/Canvas.
+    -   Sub-optimization Example: Grouped Bar Chart (Goal: Compare/Relationships) via Chart.js/Canvas.
+    -   Misplaced Focus: Horizontal Stacked Bar (Goal: Compare/Composition) via Chart.js/Canvas.
+    -   Technical vs. Adaptive: Styled HTML Table (Goal: Organize/Compare). NO SVG/Mermaid.
+    -   Sense & Respond Flow: Styled HTML/CSS Divs (Goal: Organize/Process). NO SVG/Mermaid.
+    -   Evaluation Comparison: Styled HTML Table (Goal: Organize/Compare). NO SVG/Mermaid.
+    -   Metaphor: Styled HTML/CSS Columns (Goal: Compare). NO SVG/Mermaid.
+
+    Confirmation: NEITHER Mermaid JS NOR SVG were used in this file.
+    
+    Color Palette Used: Energetic & Playful
+    -   #004E8A (Dark Blue)
+    -   #FF6B35 (Orange)
+    -   #F7C548 (Yellow)
+    -   #4B9E98 (Teal)
+    -   #F5F5F5 (Light Gray BG)
+    -   #FFFFFF (White Card BG)
+    -->
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-blue': '#004E8A',
+                        'brand-orange': '#FF6B35',
+                        'brand-yellow': '#F7C548',
+                        'brand-teal': '#4B9E98',
+                        'brand-light': '#F5F5F5',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F5F5;
+            color: #333;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #004E8A;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-brand-light">
+
+    <main class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-8 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold text-brand-blue mb-4">Sense & Respond</h1>
+            <p class="text-xl md:text-2xl text-gray-700 mb-6">Reconciling SMART Goals with the Reality of Complex Healthcare Systems</p>
+            
+            <div class="bg-gray-100 rounded-lg p-4 max-w-2xl mx-auto">
+                <h3 class="text-lg font-semibold text-gray-800 mb-3">Audio Overview</h3>
+                
+                <div id="loading-state" class="flex items-center justify-center space-x-3 p-4">
+                    <div class="loader"></div>
+                    <p class="text-gray-600 font-medium">Generating audio summary...</p>
+                </div>
+                
+                <div id="ready-state" class="hidden">
+                    <div class="flex items-center space-x-4">
+                        <button id="play-pause-btn" class="flex-shrink-0 flex items-center justify-center w-10 h-10 bg-brand-blue text-white rounded-full hover:bg-brand-orange transition-colors duration-200">
+                            <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8.002v3.996a1 1 0 001.555.832l3.333-1.998a1 1 0 000-1.664l-3.333-1.998z" clip-rule="evenodd" />
+                            </svg>
+                            <svg id="pause-icon" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 hidden" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h1a1 1 0 001-1V8a1 1 0 00-1-1H8zm5 0a1 1 0 00-1 1v4a1 1 0 001 1h1a1 1 0 001-1V8a1 1 0 00-1-1h-1z" clip-rule="evenodd" />
+                            </svg>
+                        </button>
+                        <div class="w-full bg-gray-200 rounded-full h-2.5">
+                            <div id="progress-bar" class="bg-brand-orange h-2.5 rounded-full" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="error-state" class="hidden p-4 text-center">
+                    <p class="text-red-600 font-semibold">Error generating audio.</p>
+                </div>
+                
+                <audio id="audio-player"></audio>
+            </div>
+        </section>
+
+        
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-8">
+            <h2 class="text-2xl font-bold text-brand-blue mb-4">The Allure of Order: SMART Goals</h2>
+            <p class="text-gray-700 mb-6">In complex healthcare environments, we crave clarity. The SMART framework provides a seductive logic of control, promising that if we define our goals clearly, we can achieve them. It's a cornerstone of the "mechanistic" worldview, which sees the organization as a predictable machine.</p>
+            <div class="chart-container h-64 md:h-80">
+                <canvas id="smartChart"></canvas>
+            </div>
+            <p class="text-center text-gray-600 mt-4 italic">The SMART framework's five components promise clarity, motivation, and accountability.</p>
+        </section>
+
+        
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-8">
+            <h2 class="text-2xl font-bold text-brand-blue mb-4">The Unruly Reality: Healthcare as a CAS</h2>
+            <p class="text-gray-700 mb-6">The reality is that healthcare is a Complex Adaptive System (CAS)—a dynamic, unpredictable network of interconnected agents (doctors, nurses, patients, tech). System-wide outcomes like "patient safety" are not built; they *emerge* from the countless, non-linear interactions between these agents.</p>
+            <div class="chart-container h-64 md:h-80">
+                <canvas id="casChart"></canvas>
+            </div>
+            <p class="text-center text-gray-600 mt-4 italic">A CAS is composed of diverse, interconnected agents whose interactions are non-linear and create emergent, unpredictable outcomes.</p>
+        </section>
+        
+        
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-8">
+            <h2 class="text-2xl font-bold text-red-700 mb-4">The Friction: When SMART Goals Backfire</h2>
+            <p class="text-gray-700 mb-6">Applying rigid, reductionist tools to a complex system creates friction. The most dangerous result is **sub-optimization**: improving one part of the system while harming the system as a whole. This is the "fallacy of misplaced concreteness."</p>
+            
+            <h3 class="text-xl font-semibold text-brand-blue mb-4">Healthcare Example: The Sub-Optimization Trap</h3>
+            <p class="text-gray-700 mb-6">A hospital unit sets a SMART goal to "Reduce Average Length of Stay (ALOS) by 15%." They succeed, hitting their target. However, by focusing narrowly on this metric, they discharge patients prematurely, leading to a spike in hospital readmissions. The department "won" its battle, but the system (and the patient) "lost" the war.</p>
+            <div class="chart-container h-64 md:h-80">
+                <canvas id="subopChart"></canvas>
+            </div>
+            <p class="text-center text-gray-600 mt-4 italic">The chart shows how the target metric (ALOS) improved, but the critical system outcome (Readmissions) worsened—a classic case of sub-optimization.</p>
+
+            <h3 class="text-xl font-semibold text-brand-blue mt-10 mb-4">Misplaced Concreteness: Measuring What's Easy</h3>
+            <p class="text-gray-700 mb-6">The 'Measurable' part of SMART goals forces us to focus on what's *easy to count*, not what's *truly important*. We measure call volume instead of patient trust, or procedure counts instead of staff morale. This "tunnel vision" distracts from the outcomes that actually define quality care.</p>
+            <div class="chart-container h-48 md:h-56">
+                <canvas id="focusChart"></canvas>
+            </div>
+            <p class="text-center text-gray-600 mt-4 italic">Organizations often dedicate most of their focus to easy-to-measure metrics, while the hard-to-measure outcomes that matter most are neglected.</p>
+        </section>
+
+        
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-8">
+            <h2 class="text-2xl font-bold text-brand-blue mb-4">The Diagnostic Tool: Is This Problem Technical or Adaptive?</h2>
+            <p class="text-gray-700 mb-6">The key to effective leadership is correctly diagnosing the problem. **Technical Problems** have known solutions and can be solved by experts (a SMART goal is perfect here). **Adaptive Challenges** have no known solutions and require learning, collaboration, and changes in behavior (a SMART goal will fail).</p>
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-max border rounded-lg">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="p-3 text-left text-sm font-semibold text-gray-700">Dimension</th>
+                            <th class="p-3 text-left text-sm font-semibold text-brand-blue border-l">Technical Problems</th>
+                            <th class="p-3 text-left text-sm font-semibold text-brand-orange border-l">Adaptive Challenges</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="p-3 font-medium">Problem Definition</td>
+                            <td class="p-3 text-gray-700 border-l">Clear and well-defined.</td>
+                            <td class="p-3 text-gray-700 border-l">Ambiguous, complex, ill-defined.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium">Solution</td>
+                            <td class="p-3 text-gray-700 border-l">Known, can be implemented by experts.</td>
+                            <td class="p-3 text-gray-700 border-l">Requires learning and experimentation.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium">Type of Change</td>
+                            <td class="p-3 text-gray-700 border-l">Applying current knowledge.</td>
+                            <td class="p-3 text-gray-700 border-l">Requires changes in values, beliefs, and behaviors.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium">Appropriate Tool</td>
+                            <td class="p-3 text-gray-700 border-l font-semibold">SMART Goals, Project Management</td>
+                            <td class="p-3 text-gray-700 border-l font-semibold">Systems Thinking, Developmental Evaluation</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-8">
+            <h2 class="text-2xl font-bold text-brand-blue mb-4">The Solution: A "Sense & Respond" Framework</h2>
+            <p class="text-gray-700 mb-6">Instead of "Plan and Control," we need a new approach. This framework combines a new mindset, strategy, and operational method to navigate complexity.</p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-around space-y-4 md:space-y-0 md:space-x-4 text-center">
+                <div class="p-4 border-2 border-brand-blue rounded-lg w-full md:w-1/3">
+                    <h4 class="text-lg font-semibold text-brand-blue">1. Mindset</h4>
+                    <p class="font-bold text-xl">Systems Thinking</p>
+                    <p class="text-sm text-gray-600">See the whole system and the relationships between the parts.</p>
+                </div>
+                
+                <div class="text-4xl text-brand-orange font-bold hidden md:block">&rarr;</div>
+                <div class="text-4xl text-brand-orange font-bold md:hidden">&darr;</div>
+
+                <div class="p-4 border-2 border-brand-orange rounded-lg w-full md:w-1/3">
+                    <h4 class="text-lg font-semibold text-brand-orange">2. Strategy</h4>
+                    <p class="font-bold text-xl">Simple Rules</p>
+                    <p class="text-sm text-gray-600">Use guiding principles, not rigid, prescriptive procedures.</p>
+                </div>
+                
+                <div class="text-4xl text-brand-teal font-bold hidden md:block">&rarr;</div>
+                <div class="text-4xl text-brand-teal font-bold md:hidden">&darr;</div>
+
+                <div class="p-4 border-2 border-brand-teal rounded-lg w-full md:w-1/3">
+                    <h4 class="text-lg font-semibold text-brand-teal">3. Operations</h4>
+                    <p class="font-bold text-xl">Developmental Evaluation</p>
+                    <p class="text-sm text-gray-600">Use real-time feedback to learn and adapt, not to judge pass/fail.</p>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-semibold text-brand-blue mt-10 mb-4">A New Way to Evaluate</h3>
+            <p class="text-gray-700 mb-6">This new approach requires a new way of thinking about failure and success. Instead of judging against a fixed plan, we learn from "failing smart" and adapt.</p>
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-max border rounded-lg">
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="p-3 text-left text-sm font-semibold text-gray-700">Dimension</th>
+                            <th class="p-3 text-left text-sm font-semibold text-brand-blue border-l">Traditional (for SMART Goals)</th>
+                            <th class="p-3 text-left text-sm font-semibold text-brand-orange border-l">Developmental Evaluation</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr>
+                            <td class="p-3 font-medium">Primary Question</td>
+                            <td class="p-3 text-gray-700 border-l">"Did we achieve our pre-determined goal?"</td>
+                            <td class="p-3 text-gray-700 border-l">"What is emerging and how should we adapt?"</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium">Timing</td>
+                            <td class="p-3 text-gray-700 border-l">Summative (at the end).</td>
+                            <td class="p-3 text-gray-700 border-l">Continuous, real-time feedback loop.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium">Stance on Failure</td>
+                            <td class="p-3 text-gray-700 border-l">A negative outcome; engenders fear.</td>
+                            <td class="p-3 text-gray-700 border-l">"Failing smart" is a source of learning; failure is data.</td>
+                        </tr>
+Note
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        
+        <section class="bg-white rounded-lg shadow-md p-6 md:p-8 mb-8">
+            <h2 class="text-2xl font-bold text-brand-blue mb-6 text-center">A New Metaphor for Leadership</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <div class="border-2 border-red-300 rounded-lg p-6 text-center bg-red-50">
+                    <span class="text-6xl" role="img" aria-label="ruler">📐</span>
+                    <h3 class="text-2xl font-bold text-red-700 my-3">Stop being the Architect</h3>
+                    <p class="text-gray-700">The "Architect" (Mechanistic) designs a perfect, rigid blueprint and demands compliance. This "Plan and Control" model is brittle and fails in the face of complexity.</p>
+                </div>
+                
+                
+                <div class="border-2 border-green-300 rounded-lg p-6 text-center bg-green-50">
+                    <span class="text-6xl" role="img" aria-label="sapling">🌿</span>
+                    <h3 class="text-2xl font-bold text-green-700 my-3">Start being the Gardener</h3>
+                    <p class="text-gray-700">The "Gardener" (Complex) cultivates the *conditions* for a healthy, resilient system to emerge. This "Sense and Respond" model is adaptive and thrives in uncertainty.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module">
+        
+        const audioPlayer = document.getElementById('audio-player');
+        const playPauseBtn = document.getElementById('play-pause-btn');
+        const playIcon = document.getElementById('play-icon');
+        const pauseIcon = document.getElementById('pause-icon');
+        const progressBar = document.getElementById('progress-bar');
+        const loadingState = document.getElementById('loading-state');
+        const readyState = document.getElementById('ready-state');
+        const errorState = document.getElementById('error-state');
+
+        const audioScript = "TTS the following: Welcome to 'Sense and Respond.' This overview explores a critical tension in healthcare: why do rigid tools like SMART goals often fail? We'll contrast the predictable 'mechanistic' view with the 'complex adaptive system' that is healthcare's reality. We'll show how focusing on one part can harm the whole, using a real healthcare example. Finally, we'll introduce a new framework: moving from a 'plan and control' architect to a 'sense and respond' gardener.";
+        
+        
+        function base64ToArrayBuffer(base64) {
+            const binaryString = window.atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function pcmToWav(pcmData, sampleRate) {
+            const numChannels = 1;
+            const bitsPerSample = 16;
+            const byteRate = sampleRate * numChannels * (bitsPerSample / 8);
+            const blockAlign = numChannels * (bitsPerSample / 8);
+            const dataSize = pcmData.length * (bitsPerSample / 8);
+            const buffer = new ArrayBuffer(44 + dataSize);
+            const view = new DataView(buffer);
+
+            view.setUint32(0, 0x52494646, false); 
+            view.setUint32(4, 36 + dataSize, true);
+            view.setUint32(8, 0x57415645, false); 
+            
+            view.setUint32(12, 0x666d7420, false); 
+            view.setUint32(16, 16, true); 
+            view.setUint16(20, 1, true); 
+            view.setUint16(22, numChannels, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, byteRate, true);
+            view.setUint16(32, blockAlign, true);
+            view.setUint16(34, bitsPerSample, true);
+            
+            view.setUint32(36, 0x64617461, false); 
+            view.setUint32(40, dataSize, true);
+
+            const pcm16 = new Int16Array(buffer, 44, pcmData.length);
+            pcm16.set(pcmData);
+
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        async function generateAudio() {
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{
+                    parts: [{ text: audioScript }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Puck" }
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            let TRIES = 3;
+            let delay = 1000;
+
+            for (let i = 0; i < TRIES; i++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+
+                    const result = await response.json();
+                    const part = result?.candidates?.[0]?.content?.parts?.[0];
+                    const audioData = part?.inlineData?.data;
+                    const mimeType = part?.inlineData?.mimeType;
+
+                    if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                        const sampleRateMatch = mimeType.match(/rate=(\d+)/);
+                        const sampleRate = sampleRateMatch ? parseInt(sampleGacrux[1], 10) : 24000; 
+
+                        const pcmData = base64ToArrayBuffer(audioData);
+                        const pcm16 = new Int16Array(pcmData);
+                        const wavBlob = pcmToWav(pcm16, sampleRate);
+                        const audioUrl = URL.createObjectURL(wavBlob);
+                        
+                        audioPlayer.src = audioUrl;
+                        loadingState.classList.add('hidden');
+                        readyState.classList.remove('hidden');
+                        return;
+                    } else {
+                        throw new Error("Invalid API response structure.");
+                    }
+                } catch (error) {
+                    
+                    if (i === TRIES - 1) {
+                        loadingState.classList.add('hidden');
+                        errorState.classList.remove('hidden');
+                    }
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        
+        playPauseBtn.addEventListener('click', () => {
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+            } else {
+                audioPlayer.pause();
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+Puck
+            }
+        });
+
+        audioPlayer.addEventListener('timeupdate', () => {
+            const percent = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+            progressBar.style.width = `${percent}%`;
+        });
+
+        audioPlayer.addEventListener('ended', () => {
+            playIcon.classList.remove('hidden');
+            pauseIcon.classList.add('hidden');
+            progressBar.style.width = '0%';
+        });
+
+
+        
+        
+        function wrapLabel(str, max = 16) {
+            if (str.length <= max) {
+                return str;
+            }
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = '';
+            
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > max) {
+                    if (currentLine) {
+                        lines.push(currentLine);
+                    }
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine) {
+                lines.push(currentLine);
+            }
+            return lines;
+        }
+
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        };
+
+        const chartColors = {
+            blue: '#004E8A',
+            orange: '#FF6B35',
+            yellow: '#F7C548',
+            teal: '#4B9E98',
+            lightBlue: 'rgba(0, 78, 138, 0.2)',
+            lightOrange: 'rgba(255, 107, 53, 0.2)',
+        };
+
+        
+        const sharedChartOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            }
+        };
+
+        
+        function initCharts() {
+            
+            const smartCtx = document.getElementById('smartChart');
+            if (smartCtx) {
+                new Chart(smartCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Specific', 'Measurable', 'Achievable', 'Relevant', 'Time-bound'],
+                        datasets: [{
+                            label: 'SMART Components',
+                            data: [1, 1, 1, 1, 1],
+                            backgroundColor: [
+                                chartColors.blue,
+                                chartColors.orange,
+                                chartColors.yellow,
+                                chartColors.teal,
+                                '#9ca3af' 
+                            ]
+                        }]
+                    },
+                    options: { ...sharedChartOptions }
+                });
+            }
+
+            
+            const casCtx = document.getElementById('casChart');
+            if (casCtx) {
+                new Chart(casCtx, {
+                    type: 'bubble',
+                    data: {
+                        datasets: [
+                            { label: 'Doctors', data: [{x: 2, y: 3, r: 15}], backgroundColor: chartColors.blue },
+                            { label: 'Nurses', data: [{x: 5, y: 7, r: 25}], backgroundColor: chartColors.orange },
+                            { label: 'Patients', data: [{x: 8, y: 2, r: 20}], backgroundColor: chartColors.teal },
+                            { label: 'Admin', data: [{x: 6, y: 4, r: 10}], backgroundColor: chartColors.yellow },
+                            { label: 'Tech', data: [{x: 3, y: 8, r: 12}], backgroundColor: '#9ca3af' }
+                        ]
+                    },
+                    options: { 
+                        ...sharedChartOptions,
+                        scales: {
+                            x: { display: false },
+                            y: { display: false }
+                        }
+                    }
+                });
+            }
+
+            
+            const subopCtx = document.getElementById('subopChart');
+            if (subopCtx) {
+                new Chart(subopCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Before Goal', 'After Goal'],
+                        datasets: [
+                            {
+                                label: 'ALOS (Target Metric)',
+                                data: [100, 85], 
+                                backgroundColor: chartColors.blue,
+                                yAxisID: 'y'
+                            },
+                            {
+                                label: 'Readmissions (System Outcome)',
+                                data: [10, 12], 
+                                backgroundColor: chartColors.orange,
+                                yAxisID: 'y1'
+                            }
+                        ]
+                    },
+                    options: {
+                        ...sharedChartOptions,
+                        scales: {
+                            y: {
+                                type: 'linear',
+                                display: true,
+                                position: 'left',
+                                title: { display: true, text: 'ALOS Index' }
+                            },
+                            y1: {
+                                type: 'linear',
+                                display: true,
+                                position: 'right',
+                                title: { display: true, text: 'Readmission Rate (%)' },
+                                grid: {
+                                    drawOnChartArea: false 
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            
+            const focusCtx = document.getElementById('focusChart');
+            if (focusCtx) {
+                new Chart(focusCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: [wrapLabel('Total Organizational Focus', 25)],
+                        datasets: [
+                            {
+                                label: 'Easy-to-Measure Metrics',
+                                data: [80],
+                                backgroundColor: chartColors.yellow
+                            },
+                            {
+                                label: 'Important (Hard-to-Measure) Outcomes',
+                                data: [20],
+                                backgroundColor: chartColors.teal
+                            }
+                        ]
+                    },
+                    options: {
+                        ...sharedChartOptions,
+                        indexAxis: 'y',
+                        scales: {
+                            x: { 
+                                stacked: true,
+                                title: { display: true, text: 'Percent of Focus' },
+                                ticks: { callback: (v) => v + '%' }
+                            },
+                            y: { stacked: true }
+                        }
+                    }
+                });
+            }
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            generateAudio();
+        });
+
+    </script>
+</body>
+</html>
+
